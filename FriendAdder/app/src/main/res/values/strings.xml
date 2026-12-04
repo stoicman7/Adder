@@ -1,46 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Friend Adder</string>
-    <string name="service_description">Ajoute automatiquement les personnes de la liste des réactions d’un post ou des membres d’un groupe que vous avez ouverte : clique sur « Ajouter », fait défiler la liste et ferme les fenêtres d’erreur.</string>
-
-    <string name="tagline">Ciblé · Réactions &amp; Groupes</string>
-
-    <string name="stat_adds">Ajouts</string>
-    <string name="stat_failed">Échecs de clic</string>
-    <string name="stat_dialogs">Erreurs fermées</string>
+    <string name="service_description">Automatise une action choisie par l’utilisateur sur un écran Facebook ciblé : ajouter des amis depuis une liste de réactions ou annuler les invitations envoyées. Le service ne clique que sur les libellés exacts prévus pour le mode choisi et s’arrête hors de l’écran attendu.</string>
+    <string name="tagline">Actions ciblées · Facebook</string>
+    <string name="mode_title">Choisir une action</string>
+    <string name="mode_add_friends">Ajouter des amis (réactions / membres)</string>
+    <string name="mode_cancel_invitations">Annuler les invitations envoyées</string>
+    <string name="mode_cancel_hint">Pour ce mode, ouvrez d’abord « Invitations envoyées ». L’application ne cliquera que sur « Annuler l’invitation » sur cet écran.</string>
+    <string name="stat_actions">Actions</string>
+    <string name="stat_failed">Échecs</string>
+    <string name="stat_dialogs">Fenêtres fermées</string>
     <string name="stat_scrolls">Défilements</string>
-
     <string name="btn_start">Démarrer</string>
     <string name="btn_stop">Arrêter</string>
     <string name="btn_accessibility">Activer le service d’accessibilité</string>
-
-    <string name="how_title">Mode ciblé</string>
-    <string name="how_1">Ouvrez la liste des <b>Réactions</b> d’un post, ou les <b>Membres</b> d’un groupe de votre choix.</string>
-    <string name="how_2">Appuyez sur Démarrer. Le bot n’agit que sur cet écran, jamais ailleurs.</string>
-    <string name="how_3">Il s’arrête seul en fin de liste. Volume bas = arrêt immédiat.</string>
-
+    <string name="how_title">Utilisation</string>
+    <string name="how_1">Ouvrez dans Facebook l’écran correspondant au mode choisi : Réactions / Membres, ou Invitations envoyées.</string>
+    <string name="how_2">Démarrez l’application. Elle attend l’écran correspondant, clique sur un seul bouton à la fois, puis vérifie le résultat avant de continuer.</string>
+    <string name="how_3">Le défilement se fait automatiquement. Arrêt manuel : bouton Arrêter, bouton flottant ou touche Volume bas.</string>
     <string name="enable_service_first">Activez d’abord le service « Friend Adder » dans les réglages d’accessibilité.</string>
     <string name="facebook_not_found">Facebook n’est pas installé.</string>
-
     <string name="status_disconnected">Service inactif</string>
     <string name="hint_disconnected">Activez Friend Adder dans les réglages d’accessibilité.</string>
     <string name="status_idle">Prêt</string>
-    <string name="hint_idle">Ouvrez une liste de réactions ou de membres, puis démarrez.</string>
+    <string name="hint_idle">Choisissez un mode, ouvrez l’écran Facebook correspondant, puis démarrez.</string>
     <string name="status_running">En cours</string>
-    <string name="hint_running">Ajout automatique des personnes de cette liste.</string>
+    <string name="hint_running">Une action à la fois. Vous pouvez arrêter à tout moment.</string>
     <string name="status_paused">En pause</string>
     <string name="hint_waiting_facebook">Ouvrez Facebook pour reprendre.</string>
-    <string name="hint_wrong_screen">Revenez à la liste des réactions ou des membres : le bot ne touche à rien d’autre.</string>
+    <string name="hint_wrong_screen">Écran non reconnu. Ouvrez l’écran exact correspondant au mode choisi. Aucune action ne sera effectuée ici.</string>
     <string name="status_stopped">Arrêté</string>
     <string name="hint_stopped">Arrêt manuel.</string>
     <string name="status_done">Fin de liste</string>
-    <string name="hint_done">Plus personne à ajouter ici. Choisissez un autre post ou groupe.</string>
+    <string name="hint_done">Aucun nouvel élément détecté après plusieurs défilements.</string>
     <string name="status_limit">Limite atteinte</string>
-    <string name="hint_limit">Limite de clics par session atteinte.</string>
+    <string name="hint_limit">Limite de 100 actions par session atteinte.</string>
     <string name="status_safety">Arrêt de sécurité</string>
-    <string name="hint_safety">Trop d’erreurs d’affilée : Facebook limite peut-être les invitations.</string>
-
-    <string name="panel_stats">%1$d ajouts · %2$d échecs</string>
+    <string name="hint_safety">Plusieurs actions n’ont pas pu être confirmées. Vérifiez Facebook avant de relancer.</string>
+    <string name="panel_stats">%1$d actions · %2$d échecs</string>
     <string name="panel_start">Start</string>
     <string name="panel_stop">Stop</string>
 </resources>
