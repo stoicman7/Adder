@@ -1,10 +1,8 @@
 package com.example.friendadder.core
 
 enum class BotState { DISCONNECTED, IDLE, RUNNING, STOPPED }
-
+enum class BotMode { ADD_FRIENDS, CANCEL_SENT_INVITATIONS }
 enum class StopReason { USER, ADD_LIMIT_REACHED, TOO_MANY_FAILURES, END_OF_LIST }
-
-/** Raison pour laquelle un bot « en cours » n'agit pas pour l'instant. */
 enum class Pause { NONE, WAITING_FACEBOOK, WRONG_SCREEN }
 
 data class BotStatus(
