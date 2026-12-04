@@ -106,6 +106,7 @@ class AutomationEngine(
 
     private fun handleErrorDialog(screen: ScreenSnapshot) {
         lastClicked = null
+        if (pendingAction) registerFailure()
         pendingAction = false
         val ok = screen.okButtons.firstOrNull()
         val closed = ok != null && (gateway.click(ok) || gateway.tap(ok))
