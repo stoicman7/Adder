@@ -171,6 +171,10 @@ public final class VoiceEngine {
         return running;
     }
 
+    public boolean isEchoCancellationEnabled() {
+        return echoCancellationEnabled;
+    }
+
     private void audioLoop() {
         Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
         short[] input = new short[1024];

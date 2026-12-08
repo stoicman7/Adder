@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
         if (started) {
             startButton.setText("STOP SPEAKER PREVIEW");
             status.setText(engine.getAudioStatus());
-            if (!engine.getAudioStatus().contains("echo cancellation active")) {
+            if (!engine.isEchoCancellationEnabled()) {
                 Toast.makeText(this,
                         "Hardware echo cancellation was not confirmed on this phone.",
                         Toast.LENGTH_LONG).show();
