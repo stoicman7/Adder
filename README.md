@@ -32,3 +32,4 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Audio note
 This is a DSP prototype, not an AI voice-identity conversion model. The pitch-shifting and tonal profile quality must be tested on the target handset. A six-semitone shift is more noticeable but may sound less natural on some voices.
+
