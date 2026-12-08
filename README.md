@@ -19,3 +19,4 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Audio notes
 This is an initial DSP implementation, not an AI voice-identity conversion model. The pitch effect is deliberately limited to reduce artifacts. Radio processing uses lightweight filtering and dynamics control. Quality and latency must be tested on the target handset and microphone/headset.
+
