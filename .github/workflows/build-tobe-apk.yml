@@ -1,0 +1,63 @@
+name: Build ToBe APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - tobe-spatial-redesign
+    paths:
+      - 'ToBe/ToBe-Android-Project.zip'
+      - '.github/workflows/build-tobe-apk.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Verify source archive
+        run: |
+          test -f ToBe/ToBe-Android-Project.zip || {
+            echo "::error::Upload the original ToBe-Android-Project.zip to ToBe/ToBe-Android-Project.zip first."
+            exit 1
+          }
+
+      - name: Extract Android project
+        run: |
+          mkdir -p /tmp/tobe-source
+          unzip -q ToBe/ToBe-Android-Project.zip -d /tmp/tobe-source
+          test -f /tmp/tobe-source/ToBe/app/build.gradle.kts
+          cp -a /tmp/tobe-source/ToBe/. ToBe/
+          rm -f ToBe/ToBe-Android-Project.zip
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        run: gradle -p ToBe assembleDebug testDebugUnitTest --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ToBe-debug-apk
+          path: ToBe/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
