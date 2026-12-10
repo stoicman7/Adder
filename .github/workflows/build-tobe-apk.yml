@@ -7,7 +7,6 @@ on:
       - tobe-spatial-redesign
     paths:
       - 'ToBe/ToBe-Android-Project.zip'
-      - '.github/workflows/build-tobe-apk.yml'
 
 permissions:
   contents: read
