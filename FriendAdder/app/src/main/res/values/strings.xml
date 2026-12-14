@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auto Cancel Invitations</string>
+    <string name="accessibility_service_description">Finds and clicks the "Annuler l'invitation" button and scrolls down to process more items.</string>
+    <string name="default_target_text">Annuler l'invitation</string>
+</resources>
