@@ -18,12 +18,6 @@ jobs:
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack uploaded Android project
-        run: |
-          mkdir -p "$RUNNER_TEMP/cancel-invitations-source"
-          unzip -oq CancelInvitationsApp.zip -d "$RUNNER_TEMP/cancel-invitations-source"
-          rm -rf app/src/main
-          cp -a "$RUNNER_TEMP/cancel-invitations-source/CancelInvitationsApp/." .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
